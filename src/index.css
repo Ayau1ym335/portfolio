@@ -1,0 +1,119 @@
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  overscroll-behavior: none;
+}
+
+body {
+  @apply bg-base-950 text-ink-0 font-sans antialiased;
+}
+
+/* Selection */
+::selection {
+  background: rgba(94, 234, 212, 0.25);
+  color: #f4f6fa;
+}
+
+/* Scrollbars (webkit) — slim, OS-like */
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+*::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.14);
+  border-radius: 999px;
+}
+*::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.24);
+}
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.14) transparent;
+}
+
+/* Visible keyboard focus everywhere, no exceptions */
+:focus-visible {
+  outline: 2px solid #5eead4;
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Reduced motion respect */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@layer components {
+  .glass-panel {
+    @apply bg-glass border border-glass-border backdrop-blur-xl;
+  }
+
+  .system-label {
+    @apply font-mono uppercase tracking-[0.18em] text-[11px] text-ink-2;
+  }
+
+  .btn-signal {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-signal px-5 py-3
+      font-mono text-sm font-semibold tracking-wide text-base-950
+      shadow-[0_8px_30px_-8px_rgba(255,106,61,0.55)]
+      transition-all duration-150 hover:bg-signal-dim hover:shadow-[0_10px_36px_-6px_rgba(255,106,61,0.7)]
+      active:scale-[0.97];
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg border border-glass-border bg-white/[0.03] px-5 py-3
+      font-mono text-sm font-medium tracking-wide text-ink-0
+      transition-all duration-150 hover:border-mint/40 hover:bg-white/[0.06]
+      active:scale-[0.97];
+  }
+
+  .tag-pill {
+    @apply rounded-full border border-glass-border bg-white/[0.04] px-2.5 py-1 font-mono text-[11px] text-ink-1;
+  }
+
+  .field-input {
+    @apply w-full rounded-lg border border-glass-border bg-white/[0.03] px-3 py-2.5
+      text-sm text-ink-0 placeholder:text-ink-3
+      transition-colors focus:border-mint/50 focus:bg-white/[0.05] focus:outline-none;
+  }
+}
+
+/* Desktop wallpaper: custom background image */
+.wallpaper {
+  background-color: #0a0c10;
+  background-image: url('/image.png');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.wallpaper::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+  background-size: 28px 28px;
+  mask-image: radial-gradient(circle at 50% 30%, black, transparent 75%);
+  pointer-events: none;
+}
